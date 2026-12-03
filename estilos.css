@@ -418,6 +418,25 @@ a.accion-icono { display: inline-grid; place-items: center; text-decoration: non
 .panel-copias .bloque-aprobado { margin: 18px 0 14px; }
 .panel-copias .instruccion { margin: 0; }
 
+/* ---------- Instalar como app ---------- */
+.instalar-app { display: flex; align-items: flex-start; gap: 20px; margin: 0 0 20px; border-color: var(--oro-borde); background: linear-gradient(120deg, var(--papel) 45%, rgba(214, 178, 110, .1)); }
+.instalar-app[hidden] { display: none; }
+.instalar-icono img { display: block; width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+.instalar-texto { flex: 1; min-width: 0; }
+.instalar-texto h2 { margin-bottom: 8px; }
+.instalar-cuerpo p { margin: 0 0 12px; color: var(--tinta-suave); font-size: .9rem; line-height: 1.55; }
+.instalar-cuerpo strong { color: var(--tinta); }
+.instalar-pasos { display: grid; gap: 8px; margin: 4px 0 14px; padding-left: 20px; color: var(--tinta-suave); font-size: .9rem; line-height: 1.5; }
+.instalar-pasos li::marker { color: var(--oro); font-weight: 700; }
+.icono-paso { display: inline-grid; width: 22px; height: 22px; place-items: center; border-radius: 6px; background: var(--papel-3); color: var(--azul, #8fb3e8); font-size: .8rem; }
+.instalar-link a { color: var(--oro); font-size: 1.02rem; font-weight: 650; word-break: break-all; }
+.instalar-acciones { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
+.instalar-cuerpo .instalar-nota { margin: 0; padding-top: 12px; border-top: 1px solid var(--borde-suave); color: var(--tinta-tenue); font-size: .8rem; }
+/* Instalada como app: respeta el área de la muesca y la barra del sistema */
+@media (display-mode: standalone) {
+  .contenedor { padding-top: calc(24px + env(safe-area-inset-top)); }
+}
+
 @media (max-width: 860px) {
   .navegacion { overflow-x: auto; scrollbar-width: none; }
   .navegacion a { flex: 1 0 58px; }
@@ -428,6 +447,8 @@ a.accion-icono { display: inline-grid; place-items: center; text-decoration: non
   .navegar-boletin { margin-left: 0; }
 }
 @media (max-width: 520px) {
+  .instalar-app { flex-direction: column; gap: 14px; }
+  .instalar-acciones > * { flex: 1 1 100%; }
   .aviso-copia { align-items: flex-start; flex-wrap: wrap; }
   .aviso-copia-acciones, .aviso-copia-acciones .boton { width: 100%; }
   .marcas { display: grid; grid-template-columns: 1fr 1fr; }

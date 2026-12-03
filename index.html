@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="theme-color" content="#121418"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="theme-color" content="#121418"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="iconos/favicon-32.png"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Libreta"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Menú principal · Libreta maestra</title><link rel="stylesheet" href="estilos.css"><script src="app.js" defer></script>
 </head>
 <body>
@@ -11,6 +11,10 @@
       <div><h1>Menú principal</h1><p class="intro">Elegí qué querés hacer hoy.</p></div>
     </header>
     <section class="bienvenida panel"><div class="bienvenida-icono" aria-hidden="true">✿</div><div><p class="sobretitulo">TODO EN UN MISMO LUGAR</p><h2>¿Por dónde empezamos?</h2><p>Usá estos accesos para organizar tu grupo, registrar las notas o pasar lista.</p></div></section>
+    <section class="panel instalar-app" id="instalar-app" aria-labelledby="titulo-instalar" hidden>
+      <div class="instalar-icono"><img src="iconos/icon-192.png" alt="" width="64" height="64"></div>
+      <div class="instalar-texto"><p class="sobretitulo">EN EL CELULAR O LA TABLET</p><h2 id="titulo-instalar">Instalá la libreta como una app</h2><div class="instalar-cuerpo"></div></div>
+    </section>
     <section class="menu-secciones" aria-label="Accesos principales">
       <a class="menu-tarjeta" href="alumnos.html"><span class="menu-numero">01</span><span class="menu-icono icono-alumnos" aria-hidden="true">♧</span><h2>Alumnos</h2><p>Agregá alumnos y alumnas, y guardá sus datos de contacto.</p><span class="menu-ir">Abrir padrón <b>→</b></span></a>
       <a class="menu-tarjeta" href="notas.html"><span class="menu-numero">02</span><span class="menu-icono icono-notas" aria-hidden="true">✎</span><h2>Notas y faltas</h2><p>Cargá las notas de cada materia por trimestre y mirá las faltas de T1, T2 y T3.</p><span class="menu-ir">Ver calificaciones <b>→</b></span></a>
@@ -19,8 +23,8 @@
       <a class="menu-tarjeta" href="configuracion.html"><span class="menu-numero">05</span><span class="menu-icono icono-config" aria-hidden="true">⚙</span><h2>Configuración</h2><p>Datos de la escuela, materias y tipo de nota (numérica o conceptual).</p><span class="menu-ir">Configurar <b>→</b></span></a>
       <a class="menu-tarjeta tarjeta-ayuda" href="ayuda.html"><span class="menu-numero">06</span><span class="menu-icono icono-ayuda" aria-hidden="true">?</span><h2>Cómo se usa</h2><p>Instrucciones cortas para empezar y guardar una copia.</p><span class="menu-ir">Ver la guía <b>→</b></span></a>
     </section>
-    <p class="aviso-local"><span aria-hidden="true">●</span> Tus datos se guardan en este navegador. Hacé una copia de seguridad cada tanto.</p>
-    <footer>Libreta maestra · uso local en esta computadora</footer>
+    <p class="aviso-local"><span aria-hidden="true">●</span> Tus datos se guardan en este dispositivo. Hacé una copia de seguridad cada tanto.</p>
+    <footer>Libreta maestra · funciona sin internet una vez instalada</footer>
   </main>
 </body>
 </html>

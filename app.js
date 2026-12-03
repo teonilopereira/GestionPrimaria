@@ -741,5 +741,54 @@
     window.addEventListener('storage', updateBackupUi);
   }
 
-  initStudentsPage(); initGradesPage(); initReportPage(); initConfigPage(); initAttendancePage(); initBackup();
+  /* ---------- Instalar como app ---------- */
+  const PUBLIC_URL = 'https://teonilopereira.github.io/GestionPrimaria/';
+  let installPrompt = null;
+  function isStandalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+  function renderInstall() {
+    const box = $('#instalar-app'); if (!box) return;
+    if (isStandalone()) { box.hidden = true; return; }
+    box.hidden = false;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /Android/.test(ua);
+    const published = location.protocol === 'https:';
+    const dataNote = '<p class="instalar-nota">Los datos del celular y los de la computadora se guardan por separado. Para pasar tu grupo al celular, guardá una copia en la compu (Configuración → Copias de seguridad), mandátela y restaurala desde el celular.</p>';
+    let body;
+    if (installPrompt) {
+      body = `<p>Queda un ícono en la pantalla de inicio, se abre como una app y <strong>funciona sin internet</strong>.</p><div class="instalar-acciones"><button class="boton boton-principal" type="button" data-instalar="ya">Instalar la app</button></div>${dataNote}`;
+    } else if (ios) {
+      const notSafari = /CriOS|FxiOS|EdgiOS/.test(ua);
+      body = notSafari
+        ? `<p>En iPhone y iPad la app se instala desde <strong>Safari</strong>. Copiá este link y abrilo en Safari:</p><div class="instalar-acciones"><button class="boton boton-secundario" type="button" data-instalar="copiar">Copiar link</button></div>`
+        : `<ol class="instalar-pasos"><li>Tocá el botón <strong>Compartir</strong> <span class="icono-paso" aria-hidden="true">⬆</span> de Safari (abajo o arriba de la pantalla).</li><li>Bajá y elegí <strong>“Agregar a inicio”</strong>.</li><li>Tocá <strong>Agregar</strong>. Va a aparecer el ícono de la libreta en tu pantalla.</li></ol>`;
+      body += dataNote;
+    } else if (android) {
+      body = `<ol class="instalar-pasos"><li>Tocá el menú <strong>⋮</strong> de Chrome (arriba a la derecha).</li><li>Elegí <strong>“Instalar app”</strong> o <strong>“Agregar a pantalla principal”</strong>.</li><li>Confirmá. Va a aparecer el ícono de la libreta en tu pantalla.</li></ol>${dataNote}`;
+    } else {
+      const text = encodeURIComponent(`Libreta maestra: ${PUBLIC_URL}`);
+      body = `<p>Abrí esta dirección en el navegador del celular y vas a ver el botón para instalarla:</p><p class="instalar-link"><a href="${PUBLIC_URL}" target="_blank" rel="noopener">${PUBLIC_URL.replace('https://', '')}</a></p><div class="instalar-acciones"><button class="boton boton-secundario" type="button" data-instalar="copiar">Copiar link</button><a class="boton boton-office" href="https://wa.me/?text=${text}" target="_blank" rel="noopener">Mandármelo por WhatsApp</a><a class="boton boton-office" href="mailto:?subject=${encodeURIComponent('Libreta maestra')}&body=${text}">Mandármelo por mail</a></div>${published ? '' : '<p class="instalar-nota">Estás usando la versión guardada en esta computadora. La del link es la misma libreta publicada en internet.</p>'}${dataNote}`;
+    }
+    box.querySelector('.instalar-cuerpo').innerHTML = body;
+  }
+  function initInstall() {
+    const canUseWorker = 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname));
+    if (canUseWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
+    window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; renderInstall(); });
+    window.addEventListener('appinstalled', () => { installPrompt = null; renderInstall(); toast('¡Listo! La libreta quedó instalada.'); });
+    $('#instalar-app')?.addEventListener('click', async (event) => {
+      const action = event.target.closest('[data-instalar]')?.dataset.instalar; if (!action) return;
+      if (action === 'ya' && installPrompt) {
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice.catch(() => null);
+        installPrompt = null; renderInstall();
+        if (choice?.outcome === 'dismissed') toast('Podés instalarla cuando quieras desde esta página.');
+      } else if (action === 'copiar') {
+        try { await navigator.clipboard.writeText(PUBLIC_URL); toast('Link copiado.'); } catch { toast(PUBLIC_URL); }
+      }
+    });
+    renderInstall();
+  }
+
+  initStudentsPage(); initGradesPage(); initReportPage(); initConfigPage(); initAttendancePage(); initBackup(); initInstall();
 })();
