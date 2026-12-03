@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="theme-color" content="#121418"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alumnos · Libreta maestra</title><link rel="stylesheet" href="estilos.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="lateral"><a class="marca-app" href="index.html"><span class="logo" aria-hidden="true">✎</span><span class="marca-texto">Libreta<small>maestra</small></span></a><nav class="navegacion" aria-label="Secciones de la libreta"><a href="index.html"><span class="nav-icono" aria-hidden="true">⌂</span>Inicio</a><a class="activo" aria-current="page" href="alumnos.html"><span class="nav-icono" aria-hidden="true">♧</span>Alumnos</a><a href="notas.html"><span class="nav-icono" aria-hidden="true">✎</span>Notas y faltas</a><a href="asistencia.html"><span class="nav-icono" aria-hidden="true">✓</span>Asistencia</a><a href="boletin.html"><span class="nav-icono" aria-hidden="true">▤</span>Boletines</a><a href="configuracion.html"><span class="nav-icono" aria-hidden="true">⚙</span>Configuración</a><a href="ayuda.html"><span class="nav-icono" aria-hidden="true">?</span>Cómo se usa</a></nav><p class="lateral-pie">Tus datos se guardan en esta computadora.</p></aside>
+<main class="contenedor">
+    <header class="encabezado">
+      <div><h1>Alumnos</h1><p class="intro">Cargá y organizá los datos de tu grupo.</p></div>
+    </header>
+    <section class="panel panel-form" aria-labelledby="titulo-alumno">
+      <div class="panel-cabecera"><div><p class="sobretitulo">PADRÓN</p><h2 id="titulo-alumno">Agregar alumno o alumna</h2></div><button id="cancelar-edicion" class="boton-enlace" type="button" hidden>Cancelar</button></div>
+      <form id="form-alumno" novalidate>
+        <div class="campos">
+          <label class="campo campo-nombre">Nombre y apellido<input id="nombre" type="text" maxlength="100" placeholder="Ej.: Ana Pérez" required></label>
+          <label class="campo">DNI<input id="dni" type="text" inputmode="numeric" maxlength="10" placeholder="Ej.: 45.123.456" autocomplete="off" required></label>
+          <label class="campo">Número<input id="numero" type="number" min="0" step="1" placeholder="Ej.: 12" required></label>
+          <label class="campo">Grado<input id="grado" type="text" maxlength="40" placeholder="Ej.: 4.º A" required></label>
+          <details class="datos-extra"><summary>Datos de contacto (opcional)</summary><div class="campos-extra">
+            <label class="campo">Teléfono<input id="telefono" type="tel" maxlength="40" placeholder="Teléfono de contacto"></label>
+            <label class="campo">Persona responsable<input id="contacto" type="text" maxlength="100" placeholder="Nombre del adulto"></label>
+            <label class="campo campo-completo">Observaciones<input id="observaciones" type="text" maxlength="200" placeholder="Información importante para tener en cuenta"></label>
+          </div></details>
+          <button class="boton boton-principal" id="guardar-alumno" type="submit">Agregar alumno</button>
+        </div>
+        <p class="ayuda-form">El DNI no puede repetirse y el número debe ser único dentro de cada grado.</p>
+      </form>
+      <p class="mensaje" id="mensaje-form" role="status" aria-live="polite"></p>
+    </section>
+    <section class="listado panel panel-listado" aria-labelledby="titulo-listado">
+      <div class="listado-cabecera"><div><p class="sobretitulo">TU GRUPO</p><h2 id="titulo-listado">Lista de alumnos</h2></div>
+        <label class="filtro">Grado<select id="filtro-grado"><option value="">Todos</option></select></label>
+        <label class="busqueda">Buscar<input id="buscar-alumno" type="search" placeholder="Nombre, número o DNI" autocomplete="off"></label>
+      </div>
+      <div class="tabla-marco"><table><thead><tr><th>N.º</th><th>Nombre</th><th>DNI</th><th>Grado</th><th>Contacto responsable</th><th>Teléfono</th><th><span class="solo-lectores">Acciones</span></th></tr></thead><tbody id="filas-alumnos"></tbody></table>
+        <div class="vacio" id="estado-vacio"><span class="vacio-icono" aria-hidden="true">✳</span><p class="vacio-titulo">Todavía no hay alumnos</p><p>Completá el formulario para agregar el primero.</p></div>
+      </div>
+      <p class="pie-listado" id="resumen-alumnos"></p>
+    </section>
+    <details class="copias"><summary>Copias de seguridad</summary><div class="acciones-copia"><button class="boton boton-office" id="descargar-excel" type="button">Descargar planilla para Excel</button><button class="boton boton-office" id="descargar-word" type="button">Descargar informe para Word</button><button class="boton boton-secundario" id="exportar" type="button">Guardar copia JSON</button><label class="boton boton-secundario archivo-label" for="archivo-json">Restaurar copia JSON</label><input id="archivo-json" type="file" accept=".json,application/json" hidden></div></details>
+    <footer>Los cambios se guardan automáticamente en esta computadora.</footer>
+  </main><div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body></html>

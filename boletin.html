@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="theme-color" content="#121418"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boletines · Libreta maestra</title><link rel="stylesheet" href="estilos.css"><script src="app.js" defer></script></head>
+<body class="pagina-boletin">
+<aside class="lateral"><a class="marca-app" href="index.html"><span class="logo" aria-hidden="true">✎</span><span class="marca-texto">Libreta<small>maestra</small></span></a><nav class="navegacion" aria-label="Secciones de la libreta"><a href="index.html"><span class="nav-icono" aria-hidden="true">⌂</span>Inicio</a><a href="alumnos.html"><span class="nav-icono" aria-hidden="true">♧</span>Alumnos</a><a href="notas.html"><span class="nav-icono" aria-hidden="true">✎</span>Notas y faltas</a><a href="asistencia.html"><span class="nav-icono" aria-hidden="true">✓</span>Asistencia</a><a class="activo" aria-current="page" href="boletin.html"><span class="nav-icono" aria-hidden="true">▤</span>Boletines</a><a href="configuracion.html"><span class="nav-icono" aria-hidden="true">⚙</span>Configuración</a><a href="ayuda.html"><span class="nav-icono" aria-hidden="true">?</span>Cómo se usa</a></nav><p class="lateral-pie">Tus datos se guardan en esta computadora.</p></aside>
+<main class="contenedor">
+  <header class="encabezado"><div><h1>Boletines</h1><p class="intro">El boletín de cada alumno con sus notas, faltas y observaciones, listo para imprimir o guardar como PDF.</p></div></header>
+
+  <div class="barra-filtros panel controles-boletin">
+    <label class="filtro">Grado<select id="filtro-grado"><option value="">Todos los grados</option></select></label>
+    <label class="filtro filtro-alumno">Alumno/a<select id="alumno-boletin"></select></label>
+    <div class="navegar-boletin"><button class="boton boton-secundario" id="anterior" type="button" aria-label="Alumno anterior">← Anterior</button><span id="posicion"></span><button class="boton boton-secundario" id="siguiente" type="button" aria-label="Alumno siguiente">Siguiente →</button></div>
+  </div>
+
+  <div class="acciones-boletin" id="acciones-boletin">
+    <button class="boton boton-principal" id="imprimir-uno" type="button">Imprimir este boletín</button>
+    <button class="boton boton-secundario" id="imprimir-todos" type="button">Imprimir todos los del grado</button>
+    <span>Para guardar en PDF, elegí “Guardar como PDF” en la ventana de impresión. Los datos de la escuela se cambian en <a href="configuracion.html">Configuración</a>.</span>
+  </div>
+
+  <div class="vacio panel" id="vacio-boletin" hidden><span class="vacio-icono" aria-hidden="true">▤</span><p class="vacio-titulo">Todavía no hay alumnos</p><p>Agregá el grupo en la sección Alumnos para armar los boletines.</p><a class="boton boton-principal enlace-agregar" href="alumnos.html">Ir a Alumnos</a></div>
+
+  <div id="boletines" class="boletines"></div>
+  <footer>Las observaciones se guardan automáticamente mientras escribís.</footer>
+</main><div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body></html>

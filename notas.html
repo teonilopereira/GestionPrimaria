@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="theme-color" content="#121418"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notas e inasistencias · Libreta maestra</title><link rel="stylesheet" href="estilos.css"><script src="app.js" defer></script></head>
+<body><aside class="lateral"><a class="marca-app" href="index.html"><span class="logo" aria-hidden="true">✎</span><span class="marca-texto">Libreta<small>maestra</small></span></a><nav class="navegacion" aria-label="Secciones de la libreta"><a href="index.html"><span class="nav-icono" aria-hidden="true">⌂</span>Inicio</a><a href="alumnos.html"><span class="nav-icono" aria-hidden="true">♧</span>Alumnos</a><a class="activo" aria-current="page" href="notas.html"><span class="nav-icono" aria-hidden="true">✎</span>Notas y faltas</a><a href="asistencia.html"><span class="nav-icono" aria-hidden="true">✓</span>Asistencia</a><a href="boletin.html"><span class="nav-icono" aria-hidden="true">▤</span>Boletines</a><a href="configuracion.html"><span class="nav-icono" aria-hidden="true">⚙</span>Configuración</a><a href="ayuda.html"><span class="nav-icono" aria-hidden="true">?</span>Cómo se usa</a></nav><p class="lateral-pie">Tus datos se guardan en esta computadora.</p></aside>
+<main class="contenedor">
+  <header class="encabezado"><div><h1>Notas e inasistencias</h1><p class="intro">Cargá las notas de cada materia por trimestre y revisá las faltas por separado.</p></div></header>
+
+  <div class="barra-filtros panel"><label class="filtro">Grado<select id="filtro-grado"><option value="">Todos los grados</option></select></label><label class="busqueda">Buscar<input id="buscar-alumno" type="search" placeholder="Nombre, número o DNI" autocomplete="off"></label><p class="pie-listado" id="resumen-alumnos"></p></div>
+
+  <section class="panel panel-listado" aria-labelledby="titulo-notas"><div class="listado-cabecera"><div><p class="sobretitulo">CALIFICACIONES</p><h2 id="titulo-notas">Notas por trimestre</h2></div><a class="boton-enlace" href="configuracion.html">Editar materias</a></div>
+    <div class="pestanas pestanas-materias" id="pestanas-materias" role="tablist" aria-label="Materias"></div>
+    <p class="instruccion" id="sin-materias" hidden>No hay materias cargadas. Agregalas en <a href="configuracion.html">Configuración</a>.</p>
+    <p class="instruccion" id="instruccion-notas"></p>
+    <div class="tabla-marco"><table class="tabla-notas"><thead id="cabecera-notas"></thead><tbody id="filas-notas"></tbody></table><div class="vacio" id="estado-vacio"><span class="vacio-icono" aria-hidden="true">✎</span><p class="vacio-titulo">Todavía no hay alumnos</p><p>Primero agregá el grupo en la sección Alumnos.</p><a class="boton boton-principal enlace-agregar" href="alumnos.html">Ir a Alumnos</a></div></div>
+    <div class="descargas"><button class="boton boton-office" id="descargar-excel" type="button">Descargar planilla para Excel (notas y faltas)</button><button class="boton boton-office" id="descargar-word" type="button">Descargar notas para Word</button><a class="boton boton-secundario" href="boletin.html">Ver boletines</a></div>
+  </section>
+
+  <section class="panel panel-ausencias" aria-labelledby="titulo-ausencias">
+    <div class="listado-cabecera"><div><p class="sobretitulo">INASISTENCIAS</p><h2 id="titulo-ausencias">Faltas por trimestre</h2></div><span class="conteo-faltas" id="resumen-faltas"></span></div>
+    <div class="pestanas" id="pestanas-trimestres" role="tablist" aria-label="Trimestres"><button class="pestana" type="button" role="tab" data-term="t1">1.er trimestre</button><button class="pestana" type="button" role="tab" data-term="t2">2.º trimestre</button><button class="pestana" type="button" role="tab" data-term="t3">3.er trimestre</button><button class="pestana pestana-total" type="button" role="tab" data-term="total">Total del año</button></div>
+    <div class="rango-trimestre" id="rango-trimestre"><span>Fechas del <strong id="nombre-trimestre">1.er trimestre</strong>:</span><label>Desde<input id="trim-desde" type="date"></label><label>Hasta<input id="trim-hasta" type="date"></label></div>
+    <p class="instruccion">Si dejás el casillero de faltas vacío, se cuentan solas las marcadas como “Faltó” en <a href="asistencia.html">Asistencia</a> dentro de las fechas del trimestre. Si escribís un número, ese reemplaza al conteo automático (se permiten medias faltas, por ejemplo 2,5).<br><span id="regla-tarde"></span> Esto se cambia en <a href="configuracion.html">Configuración</a>.</p>
+    <div class="tabla-marco"><table class="tabla-resumen-faltas"><thead id="cabecera-faltas"></thead><tbody id="filas-faltas"></tbody></table><div class="vacio" id="vacio-faltas" hidden><p class="vacio-titulo">No hay alumnos para mostrar</p><p>Agregá alumnos o cambiá el filtro.</p></div></div>
+    <div class="descargas"><button class="boton boton-office" id="faltas-word" type="button">Descargar inasistencias para Word</button></div>
+  </section>
+<footer>Los cambios se guardan automáticamente en esta computadora.</footer></main><div class="aviso" id="aviso" role="status" aria-live="polite"></div></body></html>

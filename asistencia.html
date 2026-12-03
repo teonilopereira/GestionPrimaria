@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="theme-color" content="#121418">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Asistencia · Libreta maestra</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="lateral"><a class="marca-app" href="index.html"><span class="logo" aria-hidden="true">✎</span><span class="marca-texto">Libreta<small>maestra</small></span></a><nav class="navegacion" aria-label="Secciones de la libreta"><a href="index.html"><span class="nav-icono" aria-hidden="true">⌂</span>Inicio</a><a href="alumnos.html"><span class="nav-icono" aria-hidden="true">♧</span>Alumnos</a><a href="notas.html"><span class="nav-icono" aria-hidden="true">✎</span>Notas y faltas</a><a class="activo" aria-current="page" href="asistencia.html"><span class="nav-icono" aria-hidden="true">✓</span>Asistencia</a><a href="boletin.html"><span class="nav-icono" aria-hidden="true">▤</span>Boletines</a><a href="configuracion.html"><span class="nav-icono" aria-hidden="true">⚙</span>Configuración</a><a href="ayuda.html"><span class="nav-icono" aria-hidden="true">?</span>Cómo se usa</a></nav><p class="lateral-pie">Tus datos se guardan en esta computadora.</p></aside>
+<main class="contenedor">
+    <header class="encabezado">
+      <div>
+        
+        <h1>Asistencia</h1>
+        <p class="intro">Elegí la fecha y marcá quién faltó, quién llegó tarde y qué faltas están justificadas.</p>
+      </div>
+    </header>
+    <section class="asistencia-controles" aria-label="Opciones de asistencia">
+      <label class="campo">Fecha<input id="fecha-asistencia" type="date"></label>
+      <label class="campo">Grado<select id="filtro-asistencia"><option value="">Todos los grados</option></select></label>
+      <div class="resumen-dia"><span class="trimestre-fecha" id="trimestre-fecha"></span><div class="resumen-asistencia" id="resumen-asistencia" aria-live="polite"></div></div>
+    </section>
+    <div class="acciones-dia"><button class="boton boton-office" id="marcar-presentes" type="button">Marcar a todos presentes</button><span>Usá esto cuando todo el grupo esté presente.</span></div>
+    <section class="asistencia-panel" aria-labelledby="titulo-asistencia">
+      <div class="asistencia-panel-cabecera">
+        <div><p class="sobretitulo">PASE DE LISTA</p><h2 id="titulo-asistencia">Alumnos del día</h2></div>
+        <span class="leyenda">Cada alumno figura presente hasta que marques otra cosa: <b class="l-tarde">Tarde</b>, <b class="l-falto">Faltó</b> o <b class="l-just">Justificada</b>.</span>
+      </div>
+      <div id="lista-asistencia" class="lista-asistencia"></div>
+      <div id="vacio-asistencia" class="vacio" hidden>
+        <span class="vacio-icono" aria-hidden="true">✳</span>
+        <p class="vacio-titulo">No hay alumnos para mostrar</p>
+        <p>Agregá alumnos desde la libreta principal y volvé a esta página.</p>
+        <a class="boton boton-principal enlace-agregar" href="alumnos.html">Agregar alumnos</a>
+      </div>
+    </section>
+    <section class="panel panel-mensual" aria-labelledby="titulo-mensual">
+      <div class="listado-cabecera"><div><p class="sobretitulo">RESUMEN DEL MES</p><h2 id="titulo-mensual">Asistencia mensual</h2></div><label class="campo selector-mes">Mes<input id="mes-resumen" type="month"></label></div>
+      <p class="instruccion">Cuenta los días en que se pasó asistencia. Los días sin registro no se incluyen.</p>
+      <p class="resumen-mes" id="totales-mes" aria-live="polite"></p>
+      <div class="tabla-marco"><table class="tabla-mensual"><thead><tr><th>N.º</th><th>Nombre</th><th>DNI</th><th>Grado</th><th>Días registrados</th><th>Presentes</th><th>Tarde</th><th>Faltó</th><th>Justificadas</th><th>Fechas</th></tr></thead><tbody id="filas-mes"></tbody></table><div class="vacio" id="vacio-mes"><p class="vacio-titulo">Todavía no hay asistencia registrada este mes</p><p>Pasá lista en las fechas que quieras consultar y el resumen aparecerá acá.</p></div></div>
+    </section>
+    <div class="descargas"><button class="boton boton-office" id="asistencia-excel" type="button">Descargar planilla para Excel</button><button class="boton boton-office" id="asistencia-word" type="button">Descargar lista para Word</button><button class="boton boton-secundario" id="resumen-copiar" type="button">Copiar resumen</button><button class="boton boton-secundario" id="limpiar-asistencia" type="button">Limpiar este día</button></div>
+    <footer>La asistencia se guarda por fecha en esta computadora.</footer>
+  </main>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>

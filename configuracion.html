@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="theme-color" content="#121418"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuración · Libreta maestra</title><link rel="stylesheet" href="estilos.css"><script src="app.js" defer></script></head>
+<body>
+<aside class="lateral"><a class="marca-app" href="index.html"><span class="logo" aria-hidden="true">✎</span><span class="marca-texto">Libreta<small>maestra</small></span></a><nav class="navegacion" aria-label="Secciones de la libreta"><a href="index.html"><span class="nav-icono" aria-hidden="true">⌂</span>Inicio</a><a href="alumnos.html"><span class="nav-icono" aria-hidden="true">♧</span>Alumnos</a><a href="notas.html"><span class="nav-icono" aria-hidden="true">✎</span>Notas y faltas</a><a href="asistencia.html"><span class="nav-icono" aria-hidden="true">✓</span>Asistencia</a><a href="boletin.html"><span class="nav-icono" aria-hidden="true">▤</span>Boletines</a><a class="activo" aria-current="page" href="configuracion.html"><span class="nav-icono" aria-hidden="true">⚙</span>Configuración</a><a href="ayuda.html"><span class="nav-icono" aria-hidden="true">?</span>Cómo se usa</a></nav><p class="lateral-pie">Tus datos se guardan en esta computadora.</p></aside>
+<main class="contenedor">
+  <header class="encabezado"><div><h1>Configuración</h1><p class="intro">Datos de la escuela, tipo de nota y materias. Aparecen en los boletines y en las descargas.</p></div></header>
+
+  <section class="panel" aria-labelledby="titulo-escuela">
+    <div class="panel-cabecera"><div><p class="sobretitulo">ENCABEZADO DE LOS BOLETINES</p><h2 id="titulo-escuela">Datos de la escuela</h2></div></div>
+    <form id="form-escuela" class="config-grid">
+      <label class="campo config-ancho">Nombre de la escuela<input id="cfg-escuela" type="text" maxlength="120" placeholder="Ej.: Escuela N.º 12 «Domingo F. Sarmiento»"></label>
+      <label class="campo config-ancho">Docente<input id="cfg-docente" type="text" maxlength="100" placeholder="Nombre y apellido de la maestra"></label>
+      <label class="campo">Ciclo lectivo<input id="cfg-anio" type="text" inputmode="numeric" maxlength="9" placeholder="Ej.: 2026"></label>
+      <label class="campo">Turno<select id="cfg-turno"><option value="">Sin indicar</option><option>Mañana</option><option>Tarde</option><option>Vespertino</option><option>Jornada completa</option></select></label>
+    </form>
+    <p class="ayuda-form">Se guarda solo al salir de cada casillero.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-tipo">
+    <div class="panel-cabecera"><div><p class="sobretitulo">CALIFICACIONES</p><h2 id="titulo-tipo">Tipo de nota</h2></div></div>
+    <div class="tipos-nota" role="radiogroup" aria-labelledby="titulo-tipo">
+      <label class="opcion-tipo"><input type="radio" name="tipo-nota" value="numerica"><span class="opcion-ejemplo">7,5</span><strong>Numérica</strong><small>Notas de 0 a 10, con decimales. El promedio se calcula con números.</small></label>
+      <label class="opcion-tipo"><input type="radio" name="tipo-nota" value="conceptual"><span class="opcion-ejemplo">MB</span><strong>Conceptual</strong><small>Excelente · Muy bueno · Bueno · Regular · Insuficiente.</small></label>
+    </div>
+    <div class="bloque-aprobado" id="bloque-aprobado"><label class="campo">Nota mínima para aprobar<input id="cfg-aprobado" type="text" inputmode="decimal" maxlength="4"></label><p class="ayuda-form">Las notas finales menores a esta se marcan en rojo.</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-asistencia-cfg">
+    <div class="panel-cabecera"><div><p class="sobretitulo">ASISTENCIA</p><h2 id="titulo-asistencia-cfg">Llegadas tarde</h2></div></div>
+    <div class="bloque-aprobado"><label class="campo">Cada llegada tarde cuenta como<select id="cfg-tarde"><option value="0">No suma faltas</option><option value="0.25">Un cuarto de falta</option><option value="0.5">Media falta</option><option value="1">Una falta entera</option></select></label><p class="ayuda-form">Fijate qué indica el reglamento de tu escuela. Las faltas justificadas siempre cuentan como inasistencias, pero en el boletín aparecen por separado.</p></div>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-materias">
+    <div class="panel-cabecera"><div><p class="sobretitulo">ÁREAS</p><h2 id="titulo-materias">Materias</h2></div></div>
+    <p class="instruccion">Estas materias aparecen en Notas y en el boletín, en este orden. Podés cambiarles el nombre escribiendo encima.</p>
+    <ol class="lista-materias" id="lista-materias"></ol>
+    <div class="vacio" id="vacio-materias" hidden><p class="vacio-titulo">No hay materias</p><p>Agregá la primera con el formulario de abajo.</p></div>
+    <form id="form-materia" class="form-materia"><label class="campo">Nueva materia<input id="nueva-materia" type="text" maxlength="60" placeholder="Ej.: Inglés, Música, Tecnología…"></label><button class="boton boton-principal" type="submit">Agregar materia</button></form>
+  </section>
+  <section class="panel panel-copias" id="copias" aria-labelledby="titulo-copias">
+    <div class="panel-cabecera"><div><p class="sobretitulo">PARA NO PERDER NADA</p><h2 id="titulo-copias">Copias de seguridad</h2></div></div>
+    <p class="estado-copia-texto" id="estado-copia-texto"></p>
+    <div class="acciones-copia"><button class="boton boton-principal" id="cfg-guardar-copia" type="button">Guardar copia ahora</button><label class="boton boton-secundario archivo-label" for="cfg-archivo-copia">Restaurar una copia</label><input id="cfg-archivo-copia" type="file" accept=".json,application/json" hidden></div>
+    <div class="bloque-aprobado"><label class="campo">Recordarme guardar una copia cada<select id="cfg-copia"><option value="7">7 días</option><option value="14">14 días</option><option value="30">30 días</option></select></label><p class="ayuda-form">El aviso aparece solo si cargaste algo nuevo desde la última copia.</p></div>
+    <p class="instruccion">La copia es un archivo que se guarda en Descargas. Pasalo a un pendrive, mandátelo por mail o subilo a Google Drive: si la computadora se rompe, con ese archivo recuperás todo desde otra.</p>
+  </section>
+  <footer>Los cambios se guardan automáticamente en esta computadora.</footer>
+</main><div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body></html>
